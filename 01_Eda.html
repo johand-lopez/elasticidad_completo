@@ -423,7 +423,7 @@ multicolinealidad; (b) la regularización L1/L2 nativa de XGBoost y LightGBM mit
 cualquier inestabilidad residual; y (c) el análisis de sensibilidad realizado
 comparando el conjunto completo (21 variables) contra una versión reducida
 (15 variables) demostró que la inclusión de todas las variables disponibles produce
-una mejora mensurable y estadísticamente significativa en el rendimiento del ensemble
+una mejora estadísticamente significativa en el rendimiento del ensemble
 final (R² = 0.9246 vs. 0.9139, Diebold-Mariano p = 0.0067).</p>
 </section>
 <section id="relevancia-para-el-proyecto">
@@ -705,15 +705,12 @@ prueba en etapas posteriores, lo que constituiría una forma de contaminación d
 <ol class="arabic simple">
 <li><p><strong>Primera pasada:</strong> eliminación de duplicados exactos mediante comparación directa
 de todas las columnas.</p></li>
-<li><p><strong>Segunda pasada:</strong> eliminación de duplicados por diferencias de precisión numérica
-(IEEE 754), redondeando a 10 decimales para eliminar diferencias residuales de
-punto flotante indistinguibles en términos prácticos.</p></li>
+<li><p><strong>Segunda pasada:</strong> eliminación de duplicados por diferencias de precisión numérica, redondeando a 10 decimales para eliminar diferencias residuales de punto flotante.</p></li>
 </ol>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">n_antes</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_raw</span><span class="p">)</span>
 
-<span class="c1"># Detección de duplicados exactos</span>
 <span class="n">mascara_dup</span>   <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">duplicated</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span>
 <span class="n">df_duplicados</span> <span class="o">=</span> <span class="n">df_raw</span><span class="p">[</span><span class="n">mascara_dup</span><span class="p">]</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 <span class="n">n_dup_exactos</span> <span class="o">=</span> <span class="n">mascara_dup</span><span class="o">.</span><span class="n">sum</span><span class="p">()</span>
@@ -741,11 +738,8 @@ punto flotante indistinguibles en términos prácticos.</p></li>
 <span class="k">else</span><span class="p">:</span>
     <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;  No se detectaron duplicados exactos.&quot;</span><span class="p">)</span>
 
-<span class="c1"># Primera pasada: eliminar duplicados exactos</span>
 <span class="n">df_sin_dup_exactos</span> <span class="o">=</span> <span class="n">df_raw</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">copy</span><span class="p">()</span>
 
-<span class="c1"># Segunda pasada: eliminar duplicados por diferencias de precisión numérica (IEEE 754)</span>
-<span class="c1"># El redondeo a 10 decimales elimina diferencias residuales de punto flotante</span>
 <span class="n">df</span> <span class="o">=</span> <span class="n">df_sin_dup_exactos</span><span class="o">.</span><span class="n">round</span><span class="p">(</span><span class="mi">10</span><span class="p">)</span><span class="o">.</span><span class="n">drop_duplicates</span><span class="p">(</span><span class="n">keep</span><span class="o">=</span><span class="s1">&#39;first&#39;</span><span class="p">)</span><span class="o">.</span><span class="n">reset_index</span><span class="p">(</span><span class="n">drop</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
 <span class="n">n_dup_precision</span> <span class="o">=</span> <span class="nb">len</span><span class="p">(</span><span class="n">df_sin_dup_exactos</span><span class="p">)</span> <span class="o">-</span> <span class="nb">len</span><span class="p">(</span><span class="n">df</span><span class="p">)</span>
@@ -1008,8 +1002,7 @@ Tabla guardada -&gt; 01_EDA/02_normalidad_objetivo.csv
 <span class="math notranslate nohighlight">\([Q_1 - 1.5 \cdot IQR, \; Q_3 + 1.5 \cdot IQR]\)</span>.</p>
 <p>Los registros son <strong>señalados, no eliminados automáticamente</strong>. En investigación
 experimental de concreto, los valores extremos pueden corresponder a diseños de
-mezcla genuinamente inusuales que forman parte legítima del espacio experimental.
-La decisión de exclusión debe tomarse con criterio de dominio.</p>
+mezcla genuinamente inusuales que forman parte legítima del espacio experimental.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">resumen_atipicos</span> <span class="o">=</span> <span class="p">[]</span>
@@ -1184,7 +1177,6 @@ estadísticamente significativa (Diebold-Mariano p = 0.0067).</p>
         <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">&#39;Variable&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">20s</span><span class="si">}</span><span class="s2">  VIF = </span><span class="si">{</span><span class="n">fila</span><span class="p">[</span><span class="s1">&#39;VIF&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.2f</span><span class="si">}</span><span class="s2">&quot;</span><span class="p">)</span>
 
 
-<span class="c1"># Guardar ambas tablas</span>
 <span class="n">datos_vif</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;04a_VIF_calculado.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="n">pd</span><span class="o">.</span><span class="n">DataFrame</span><span class="p">({</span><span class="s1">&#39;Variable&#39;</span><span class="p">:</span> <span class="n">cols_baja_var</span><span class="p">,</span>
               <span class="s1">&#39;Varianza&#39;</span><span class="p">:</span>  <span class="p">[</span><span class="nb">round</span><span class="p">(</span><span class="n">varianzas</span><span class="p">[</span><span class="n">c</span><span class="p">],</span> <span class="mi">6</span><span class="p">)</span> <span class="k">for</span> <span class="n">c</span> <span class="ow">in</span> <span class="n">cols_baja_var</span><span class="p">],</span>
@@ -1639,8 +1631,7 @@ proporcionan evidencia suficiente para rechazar la hipótesis nula a un nivel de
 significancia del 5%. En términos prácticos, la distribución se desvía solo
 ligeramente de una campana gaussiana. Por consiguiente, <strong>MAE y RMSE constituyen
 métricas razonables para el reporte final</strong>, y <strong>MSE se adopta como métrica de
-optimización</strong> en la validación cruzada. No se considera imperativo aplicar
-transformaciones estabilizadoras de varianza a la variable respuesta.</p>
+optimización</strong> en la validación cruzada.</p>
 </section>
 <section id="observaciones-atipicas">
 <h3>Observaciones Atípicas<a class="headerlink" href="#observaciones-atipicas" title="Permalink to this heading">#</a></h3>
