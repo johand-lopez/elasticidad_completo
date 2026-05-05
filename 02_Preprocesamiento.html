@@ -440,8 +440,7 @@ en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 <h2>Seccion 1 — Configuracion global<a class="headerlink" href="#seccion-1-configuracion-global" title="Permalink to this heading">#</a></h2>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
-<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="c1"># Dependencias</span>
-<span class="kn">import</span> <span class="nn">os</span>
+<div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="kn">import</span> <span class="nn">os</span>
 <span class="kn">import</span> <span class="nn">random</span>
 <span class="kn">import</span> <span class="nn">warnings</span>
 <span class="kn">import</span> <span class="nn">numpy</span> <span class="k">as</span> <span class="nn">np</span>
@@ -463,7 +462,6 @@ en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 
-<span class="c1"># Rutas</span>
 <span class="n">DIR_EDA</span>     <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\01_EDA&quot;</span>
 <span class="n">DIR_SALIDAS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\02_Preprocesamiento&quot;</span>
 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
@@ -537,9 +535,9 @@ garantizando la integridad del flujo antes de continuar.</p>
 </section>
 <section id="seccion-3-ingenieria-de-caracteristicas-feature-engineering">
 <h2>Sección 3 — Ingeniería de Características (Feature Engineering)<a class="headerlink" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering" title="Permalink to this heading">#</a></h2>
-<p>En esta etapa, se trasciende el análisis de variables crudas para incorporar
-<strong>conocimiento de dominio de la ingeniería civil</strong> al modelo. Un algoritmo de
-aprendizaje automático no posee nociones intrínsecas de la física de materiales;
+<p>En esta etapa, se hace el análisis de variables crudas para incorporar
+*<em>conocimiento adcionales</em> al modelo. Un algoritmo de
+aprendizaje automático no posee nociones de la física de materiales;
 por ello, es fundamental proporcionarle indicadores que gobiernen el comportamiento
 estructural del concreto.</p>
 <p>La literatura técnica y la práctica experimental demuestran que el Módulo de
@@ -667,7 +665,7 @@ Fino_Grueso_Ratio        0.2057 0.000002                     Si    Debil
 <li><p><strong>Validación de la Hipótesis Física:</strong> Las tres nuevas variables presentan <strong>p-valores extremadamente bajos (p &lt; 0.0001)</strong>, lo que indica que su relación con la elasticidad no es casual, sino estadísticamente robusta.</p></li>
 <li><p><strong>Optimización del Contenido de Agua/Cemento</strong>: El indicador WC_Ratio_Total (<span class="math notranslate nohighlight">\(\rho = -0.32\)</span>) demuestra ser un predictor más potente que el contenido de agua cruda (<span class="math notranslate nohighlight">\(\rho = -0.28\)</span>). Más importante aún, sintetiza en una sola variable la relación agua/cementante, superando la limitación del cemento que, analizado de forma aislada, no mostraba asociación estadísticamente significativa con la elasticidad (<span class="math notranslate nohighlight">\(\rho = 0.046\)</span>, <span class="math notranslate nohighlight">\(\rho = 0.288\)</span>).</p></li>
 <li><p><strong>Relevancia de la Sostenibilidad:</strong> El <strong>Pct_Reciclado</strong> muestra la correlación más fuerte entre los nuevos indicadores (<span class="math notranslate nohighlight">\(\rho = -0.37\)</span>). Esto confirma que el modelo ahora puede distinguir y penalizar correctamente la pérdida de rigidez asociada al uso de materiales reciclados, una señal que estaba “oculta” en las variables originales.</p></li>
-<li><p><strong>Conclusión:</strong> El Feature Engineering ha logrado extraer una <strong>señal física más limpia y potente</strong>. Al proporcionar al modelo estos ratios, se reduce el “ruido” de las cantidades absolutas y se le guía hacia las leyes fundamentales de la ingeniería civil, lo que resultará en predicciones más precisos y estables.</p></li>
+<li><p><strong>Conclusión:</strong> El Feature Engineering ha logrado extraer una <strong>señal física más limpia y potente</strong>. Al proporcionar al modelo estos ratios, se reduce el “ruido” de las cantidades absolutas, lo que resultará en predicciones más precisas y estables.</p></li>
 </ul>
 </section>
 <section id="seccion-4-separacion-de-features-y-target">

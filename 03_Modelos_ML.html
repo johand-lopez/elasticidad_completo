@@ -394,7 +394,7 @@ document.write(`
 <h2>Prediccion del Modulo de Elasticidad del Concreto<a class="headerlink" href="#prediccion-del-modulo-de-elasticidad-del-concreto" title="Permalink to this heading">#</a></h2>
 <p><strong>Johan Diaz</strong> - Bajo revision del Ph.D. Lihki Rubio</p>
 <hr class="docutils" />
-<p>Este notebook constituye la tercera etapa del flujo de trabajo. Su proposito es
+<p>Este notebook constituye la tercera etapa del flujo de trabajo. EL proposito es
 entrenar, optimizar y evaluar un conjunto de modelos de regresion supervisada para
 predecir el Modulo de Elasticidad del concreto (MPa).</p>
 <section id="modelos-evaluados">
@@ -425,7 +425,7 @@ predecir el Modulo de Elasticidad del concreto (MPa).</p>
 <td class="text-left"><p>Boosting con regularizacion L1/L2 nativa. Modelo de referencia en regresion tabular.</p></td>
 </tr>
 <tr class="row-even"><td class="text-left"><p><strong>LightGBM</strong></p></td>
-<td class="text-left"><p>Boosting basado en histogramas con particion por hoja. Eficiente con variables dispersas (ceros estructurales en AFR, HS, Filler) y tipicamente mas rapido que XGBoost.</p></td>
+<td class="text-left"><p>Boosting basado en histogramas con particion por hoja. Eficiente con variables dispersas (ceros estructurales en AFR, HS, Filler).</p></td>
 </tr>
 </tbody>
 </table>
@@ -555,7 +555,7 @@ cruzada, sin filtrar informacion del conjunto de prueba.</p>
 <p><strong>Nota metodologica:</strong> La optimizacion de hiperparametros durante la validacion cruzada
 utiliza <strong>MSE</strong> <em>(Mean Squared Error)</em> como metrica de referencia. Las metricas aqui
 calculadas corresponden a la evaluacion final sobre el conjunto de prueba.</p>
-<p>Adicionalmente, se implementa <code class="docutils literal notranslate"><span class="pre">plot_modelo_completo()</span></code>, que consolida en una sola figura
+<p>Adicionalmente, se implementa <code class="docutils literal notranslate"><span class="pre">plot_modelo_completo()</span></code>, que imprime una sola figura
 de tres paneles el diagnostico completo de cada modelo:</p>
 <ol class="arabic simple">
 <li><p><strong>Scatter predicho vs. real:</strong> permite evaluar visualmente la precision global.</p></li>
@@ -603,7 +603,6 @@ tests de normalidad de Shapiro-Wilk y D’Agostino-Pearson sobre los residuos.</
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Análisis de sesgo sistemático en las predicciones + normalidad de residuos&quot;&quot;&quot;</span>
     <span class="n">residuos</span> <span class="o">=</span> <span class="n">y_true</span> <span class="o">-</span> <span class="n">y_pred</span>
 
-    <span class="c1"># ── Tests de normalidad de residuos ──────────────────────────</span>
     <span class="n">stat_sw</span><span class="p">,</span> <span class="n">p_sw</span> <span class="o">=</span> <span class="n">shapiro</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
     <span class="n">stat_dp</span><span class="p">,</span> <span class="n">p_dp</span> <span class="o">=</span> <span class="n">normaltest</span><span class="p">(</span><span class="n">residuos</span><span class="p">)</span>
     <span class="n">conclusion</span>    <span class="o">=</span> <span class="s1">&#39;NO RECHAZADA&#39;</span> <span class="k">if</span> <span class="n">p_sw</span> <span class="o">&gt;=</span> <span class="mf">0.05</span> <span class="k">else</span> <span class="s1">&#39;RECHAZADA&#39;</span>
@@ -681,7 +680,6 @@ tests de normalidad de Shapiro-Wilk y D’Agostino-Pearson sobre los residuos.</
     <span class="n">fig</span><span class="p">,</span> <span class="p">(</span><span class="n">ax1</span><span class="p">,</span> <span class="n">ax2</span><span class="p">,</span> <span class="n">ax3</span><span class="p">)</span> <span class="o">=</span> <span class="n">plt</span><span class="o">.</span><span class="n">subplots</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">,</span> <span class="n">figsize</span><span class="o">=</span><span class="p">(</span><span class="mi">18</span><span class="p">,</span> <span class="mi">5</span><span class="p">))</span>
     <span class="n">fig</span><span class="o">.</span><span class="n">suptitle</span><span class="p">(</span><span class="sa">f</span><span class="s1">&#39;</span><span class="si">{</span><span class="n">nombre</span><span class="si">}</span><span class="s1"> — Diagnóstico completo&#39;</span><span class="p">,</span> <span class="n">fontsize</span><span class="o">=</span><span class="mi">14</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
 
-    <span class="c1"># ── Panel 1: Scatter predicho vs real ────────────────────────</span>
     <span class="n">lim_min</span> <span class="o">=</span> <span class="nb">min</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">min</span><span class="p">(),</span> <span class="n">y_pred</span><span class="o">.</span><span class="n">min</span><span class="p">())</span> <span class="o">*</span> <span class="mf">0.95</span>
     <span class="n">lim_max</span> <span class="o">=</span> <span class="nb">max</span><span class="p">(</span><span class="n">y_true</span><span class="o">.</span><span class="n">max</span><span class="p">(),</span> <span class="n">y_pred</span><span class="o">.</span><span class="n">max</span><span class="p">())</span> <span class="o">*</span> <span class="mf">1.05</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_true</span><span class="p">,</span> <span class="n">y_pred</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.7</span><span class="p">,</span> <span class="n">s</span><span class="o">=</span><span class="mi">50</span><span class="p">)</span>
@@ -695,7 +693,6 @@ tests de normalidad de Shapiro-Wilk y D’Agostino-Pearson sobre los residuos.</
     <span class="n">ax1</span><span class="o">.</span><span class="n">legend</span><span class="p">(</span><span class="n">fontsize</span><span class="o">=</span><span class="mi">9</span><span class="p">)</span>
     <span class="n">ax1</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.4</span><span class="p">)</span>
 
-    <span class="c1"># ── Panel 2: Residuos ─────────────────────────────────────────</span>
     <span class="n">ax2</span><span class="o">.</span><span class="n">scatter</span><span class="p">(</span><span class="n">y_pred</span><span class="p">,</span> <span class="n">residuos</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.5</span><span class="p">,</span> <span class="n">c</span><span class="o">=</span><span class="s1">&#39;#C2B280&#39;</span><span class="p">,</span> <span class="n">edgecolors</span><span class="o">=</span><span class="s1">&#39;black&#39;</span><span class="p">)</span>
     <span class="n">ax2</span><span class="o">.</span><span class="n">axhline</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s1">&#39;red&#39;</span><span class="p">,</span> <span class="n">linestyle</span><span class="o">=</span><span class="s1">&#39;--&#39;</span><span class="p">)</span>
     <span class="n">ax2</span><span class="o">.</span><span class="n">set_xlabel</span><span class="p">(</span><span class="s1">&#39;Predicciones (MPa)&#39;</span><span class="p">)</span>
@@ -707,7 +704,6 @@ tests de normalidad de Shapiro-Wilk y D’Agostino-Pearson sobre los residuos.</
     <span class="p">)</span>
     <span class="n">ax2</span><span class="o">.</span><span class="n">grid</span><span class="p">(</span><span class="kc">True</span><span class="p">,</span> <span class="n">alpha</span><span class="o">=</span><span class="mf">0.3</span><span class="p">)</span>
 
-    <span class="c1"># ── Panel 3: Curva de aprendizaje ─────────────────────────────</span>
     <span class="n">ax3</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">train_mean</span><span class="p">,</span> <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#C2B280&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Entrenamiento&quot;</span><span class="p">)</span>
     <span class="n">ax3</span><span class="o">.</span><span class="n">plot</span><span class="p">(</span><span class="n">train_sizes</span><span class="p">,</span> <span class="n">test_mean</span><span class="p">,</span>  <span class="s1">&#39;o-&#39;</span><span class="p">,</span> <span class="n">color</span><span class="o">=</span><span class="s2">&quot;#654321&quot;</span><span class="p">,</span> <span class="n">label</span><span class="o">=</span><span class="s2">&quot;Error Validación (CV)&quot;</span><span class="p">)</span>
     <span class="n">ax3</span><span class="o">.</span><span class="n">set_title</span><span class="p">(</span><span class="s1">&#39;Curva de Aprendizaje&#39;</span><span class="p">,</span> <span class="n">fontweight</span><span class="o">=</span><span class="s1">&#39;bold&#39;</span><span class="p">)</span>
@@ -901,11 +897,6 @@ principales.</p>
 <span class="n">df_cv</span><span class="o">.</span><span class="n">to_csv</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;01_validacion_cruzada.csv&#39;</span><span class="p">),</span> <span class="n">index</span><span class="o">=</span><span class="kc">False</span><span class="p">)</span>
 <span class="nb">print</span><span class="p">(</span><span class="s2">&quot;-&quot;</span> <span class="o">*</span> <span class="mi">75</span><span class="p">)</span>
 
-<span class="c1"># ── Seleccion para ensemble ───────────────────────────────────────</span>
-<span class="c1"># Se seleccionan modelos con R2_CV &gt;= UMBRAL_R2_CV como bases principales.</span>
-<span class="c1"># KNN se incluye adicionalmente como modelo complementario: su mecanismo de</span>
-<span class="c1"># prediccion por distancia es fundamentalmente distinto al de los metodos basados</span>
-<span class="c1"># en arboles, aportando diversidad algorítmica al ensemble (Wolpert, 1992; Breiman, 1996).</span>
 <span class="n">modelos_por_rendimiento</span> <span class="o">=</span> <span class="p">[</span>
     <span class="n">nombre</span> <span class="k">for</span> <span class="n">nombre</span><span class="p">,</span> <span class="n">r2</span> <span class="ow">in</span> <span class="n">r2_cv_por_modelo</span><span class="o">.</span><span class="n">items</span><span class="p">()</span>
     <span class="k">if</span> <span class="n">r2</span> <span class="o">&gt;=</span> <span class="n">UMBRAL_R2_CV</span>
@@ -971,7 +962,7 @@ del conjunto de prueba como evaluador independiente.</p>
 <p>La seleccion de modelos candidatos para el ensemble (<code class="docutils literal notranslate"><span class="pre">05_Ensemble.ipynb</span></code>) se basa
 en el R²_CV obtenido sobre <code class="docutils literal notranslate"><span class="pre">X_train</span></code>, no en el rendimiento sobre <code class="docutils literal notranslate"><span class="pre">X_test</span></code>.</p>
 <p>Para cada modelo se genera un diagnostico completo de tres paneles (scatter, residuos
-y curva de aprendizaje) y se exportan las predicciones individuales en CSV.</p>
+y curva de aprendizaje) y se exportan las predicciones individuales.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">modelos_para_ensemble</span> <span class="o">=</span> <span class="n">joblib</span><span class="o">.</span><span class="n">load</span><span class="p">(</span><span class="n">os</span><span class="o">.</span><span class="n">path</span><span class="o">.</span><span class="n">join</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="s1">&#39;modelos_para_ensemble.pkl&#39;</span><span class="p">))</span>
@@ -1410,7 +1401,7 @@ Modelos seleccionados para ensemble (R2_CV &gt;= 0.7): [&#39;RF&#39;, &#39;XRF&#
 <h2>Seccion 12 — Mejores hiperparametros encontrados<a class="headerlink" href="#seccion-12-mejores-hiperparametros-encontrados" title="Permalink to this heading">#</a></h2>
 <p>Se exporta la tabla de mejores hiperparametros seleccionados por <code class="docutils literal notranslate"><span class="pre">GridSearchCV</span></code>
 para cada modelo. Esta informacion es necesaria para la reproducibilidad del
-experimento y para su documentacion en la seccion de metodologia del paper.</p>
+experimento.</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">filas_params</span> <span class="o">=</span> <span class="p">[]</span>

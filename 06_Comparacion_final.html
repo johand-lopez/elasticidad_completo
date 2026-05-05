@@ -620,16 +620,15 @@ estaría el MAE del modelo el 95% de las veces?”</em></p>
 
 <span class="n">N_BOOTSTRAP</span>  <span class="o">=</span> <span class="mi">1000</span>
 <span class="n">CONFIANZA</span>    <span class="o">=</span> <span class="mf">0.95</span>
-<span class="n">DIR_ML</span>       <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\03_Modelos_ML&quot;</span>
-<span class="n">DIR_ANN</span>      <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\04_Redes_Neuronales&quot;</span>
+<span class="n">DIR_ML</span>  <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\03_Modelos_ML&quot;</span>
+<span class="n">DIR_ANN</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\04_Redes_Neuronales&quot;</span>
 
-<span class="c1"># ── Cargar todos los vectores de predicciones ─────────────────────</span>
+
 <span class="k">def</span> <span class="nf">cargar_predicciones</span><span class="p">(</span><span class="n">ruta_csv</span><span class="p">):</span>
 <span class="w">    </span><span class="sd">&quot;&quot;&quot;Carga y_real e y_pred desde un CSV de predicciones.&quot;&quot;&quot;</span>
     <span class="n">df</span> <span class="o">=</span> <span class="n">pd</span><span class="o">.</span><span class="n">read_csv</span><span class="p">(</span><span class="n">ruta_csv</span><span class="p">)</span>
     <span class="k">return</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;y_real&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span><span class="p">,</span> <span class="n">df</span><span class="p">[</span><span class="s1">&#39;y_pred&#39;</span><span class="p">]</span><span class="o">.</span><span class="n">values</span>
 
-<span class="c1"># Mapeo modelo -&gt; ruta CSV</span>
 <span class="n">rutas_predicciones</span> <span class="o">=</span> <span class="p">{}</span>
 
 <span class="c1"># Modelos ML</span>
@@ -740,7 +739,7 @@ estaría el MAE del modelo el 95% de las veces?”</em></p>
     XRF
     XGB
     LGBM
-    ResNet
+    MLP
     Stacking_Ridge
     Promedio_Simple
     Stacking_XGB
@@ -750,21 +749,21 @@ estaría el MAE del modelo el 95% de las veces?”</em></p>
   Modelo                      MAE   IC95_inf   IC95_sup   Amplitud
   --------------------------------------------------------------
   Stacking_Ridge          1561.43    1351.08    1828.69     477.61
-  XGB                     1665.47    1418.25    1934.37     516.12
+  LGBM                    1635.95    1399.92    1891.98     492.06
   Promedio_Simple         1678.55    1403.72    1957.54     553.82
+  XGB                     1752.81    1497.55    2034.93     537.38
   Stacking_XGB            1769.15    1498.09    2070.95     572.86
-  LGBM                    1783.50    1519.99    2038.70     518.71
-  RF                      2011.14    1618.89    2445.66     826.77
-  XRF                     2015.42    1657.98    2401.46     743.48
-  KNN                     2578.12    2145.88    3065.53     919.65
-  ResNet                  3144.91    2637.50    3653.52    1016.02
-  Ridge                   4067.88    3456.60    4715.26    1258.66
-  SVR                     4595.07    3909.54    5329.34    1419.80
+  XRF                     1770.29    1464.50    2131.79     667.28
+  RF                      1963.35    1582.56    2408.52     825.96
+  KNN                     2245.24    1802.45    2706.57     904.12
+  MLP                     3196.66    2693.45    3734.76    1041.31
+  Ridge                   4465.75    3846.21    5118.48    1272.27
+  SVR                     4625.63    3929.64    5384.25    1454.61
 
   Guardado -&gt; 02_bootstrap_ic95.csv
 </pre></div>
 </div>
-<img alt="_images/8c2276277d6b9aca3c43f7a84ce919a185750250bd1ea092f145e1fb071b09b2.png" src="_images/8c2276277d6b9aca3c43f7a84ce919a185750250bd1ea092f145e1fb071b09b2.png" />
+<img alt="_images/3488cbd5a97cd80eb16fdcc797e4e0cc68d24ec2af516d4ba603787187ce9310.png" src="_images/3488cbd5a97cd80eb16fdcc797e4e0cc68d24ec2af516d4ba603787187ce9310.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Guardado -&gt; fig04_bootstrap_ic95.png
 </pre></div>
 </div>
@@ -967,7 +966,7 @@ comparaciones múltiples <em>(Demšar, 2006)</em>.</p></li>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Modelos con predicciones disponibles: [&#39;Ridge&#39;, &#39;KNN&#39;, &#39;SVR&#39;, &#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;ResNet&#39;, &#39;Stacking_Ridge&#39;, &#39;Promedio_Simple&#39;, &#39;Stacking_XGB&#39;]
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Modelos con predicciones disponibles: [&#39;Ridge&#39;, &#39;KNN&#39;, &#39;SVR&#39;, &#39;RF&#39;, &#39;XRF&#39;, &#39;XGB&#39;, &#39;LGBM&#39;, &#39;MLP&#39;, &#39;Stacking_Ridge&#39;, &#39;Promedio_Simple&#39;, &#39;Stacking_XGB&#39;]
   Observaciones de test por modelo    : 108
 </pre></div>
 </div>
@@ -1053,12 +1052,12 @@ errores de los modelos <span class="math notranslate nohighlight">\(i\)</span> y
 
   Modelo A               Modelo B                 DM stat    p-valor            Resultado
   ---------------------------------------------------------------------------------------
-  Stacking_Ridge         XGB                      -1.5599     0.1188     No significativa
-  Stacking_Ridge         LGBM                     -2.7125     0.0067      SIGNIFICATIVA ✓
+  Stacking_Ridge         XGB                      -3.2238     0.0013      SIGNIFICATIVA ✓
+  Stacking_Ridge         LGBM                     -1.2423     0.2141     No significativa
   Stacking_Ridge         Promedio_Simple          -1.4771     0.1396     No significativa
   Stacking_Ridge         Stacking_XGB             -2.7596     0.0058      SIGNIFICATIVA ✓
-  XGB                    LGBM                     -1.2698     0.2041     No significativa
-  XGB                    RF                       -2.5180     0.0118      SIGNIFICATIVA ✓
+  XGB                    LGBM                      0.9643     0.3349     No significativa
+  XGB                    RF                       -2.0485     0.0405      SIGNIFICATIVA ✓
 
   Guardado -&gt; 03_diebold_mariano.csv
 </pre></div>
@@ -1121,12 +1120,12 @@ permitiendo comparar ambos resultados.</p>
 
   Modelo A               Modelo B                  W stat    p-valor            Resultado
   ---------------------------------------------------------------------------------------
-  Stacking_Ridge         XGB                      2580.50     0.2665     No significativa
-  Stacking_Ridge         LGBM                     2267.50     0.0384      SIGNIFICATIVA ✓
+  Stacking_Ridge         XGB                      2162.50     0.0167      SIGNIFICATIVA ✓
+  Stacking_Ridge         LGBM                     2885.50     0.8601     No significativa
   Stacking_Ridge         Promedio_Simple          2734.50     0.5228     No significativa
   Stacking_Ridge         Stacking_XGB             2380.50     0.0847     No significativa
-  XGB                    LGBM                     2571.00     0.2542     No significativa
-  XGB                    RF                       2351.50     0.0698     No significativa
+  XGB                    LGBM                     2568.50     0.2510     No significativa
+  XGB                    RF                       2627.00     0.3328     No significativa
 
   Guardado -&gt; 04_wilcoxon.csv
 </pre></div>
@@ -1248,8 +1247,8 @@ comparaciones múltiples <em>(Demšar, 2006)</em>.</p>
 
   Modelos comparados : 11
   Observaciones      : 108
-  Estadístico χ²     : 157.6970
-  p-valor            : 9.6785e-29
+  Estadístico χ²     : 166.3660
+  p-valor            : 1.5673e-30
   H0 (α=0.05)        : RECHAZADA ✓
 
   Hay diferencias significativas entre los modelos.
@@ -1259,21 +1258,21 @@ comparaciones múltiples <em>(Demšar, 2006)</em>.</p>
 
   Valores &lt; 0.05 indican diferencia significativa entre el par
 
-                 Stacking_Ridge     XGB  Promedio_Simple  Stacking_XGB    LGBM      RF     XRF     KNN  ResNet   Ridge     SVR
-Stacking_Ridge           1.0000  1.0000           1.0000        0.9992  0.9999  0.8646  0.9395  0.0158  0.0001  0.0000  0.0000
-XGB                      1.0000  1.0000           1.0000        1.0000  1.0000  0.9590  0.9875  0.0410  0.0003  0.0000  0.0000
-Promedio_Simple          1.0000  1.0000           1.0000        0.9982  0.9998  0.8239  0.9142  0.0118  0.0001  0.0000  0.0000
-Stacking_XGB             0.9992  1.0000           0.9982        1.0000  1.0000  0.9992  0.9999  0.1782  0.0031  0.0000  0.0000
-LGBM                     0.9999  1.0000           0.9998        1.0000  1.0000  0.9956  0.9994  0.1125  0.0014  0.0000  0.0000
-RF                       0.8646  0.9590           0.8239        0.9992  0.9956  1.0000  1.0000  0.6986  0.0562  0.0000  0.0000
-XRF                      0.9395  0.9875           0.9142        0.9999  0.9994  1.0000  1.0000  0.5529  0.0295  0.0000  0.0000
-KNN                      0.0158  0.0410           0.0118        0.1782  0.1125  0.6986  0.5529  1.0000  0.9764  0.0094  0.0075
-ResNet                   0.0001  0.0003           0.0001        0.0031  0.0014  0.0562  0.0295  0.9764  1.0000  0.3273  0.2906
-Ridge                    0.0000  0.0000           0.0000        0.0000  0.0000  0.0000  0.0000  0.0094  0.3273  1.0000  1.0000
-SVR                      0.0000  0.0000           0.0000        0.0000  0.0000  0.0000  0.0000  0.0075  0.2906  1.0000  1.0000
+                 Stacking_Ridge    LGBM  Promedio_Simple     XGB  Stacking_XGB     XRF      RF     KNN     MLP   Ridge     SVR
+Stacking_Ridge           1.0000  1.0000           1.0000  0.9998        0.9996  1.0000  0.9997  0.6916  0.0003  0.0000  0.0000
+LGBM                     1.0000  1.0000           1.0000  0.9988        0.9982  1.0000  0.9985  0.5901  0.0002  0.0000  0.0000
+Promedio_Simple          1.0000  1.0000           1.0000  0.9703        0.9631  0.9993  0.9669  0.2966  0.0000  0.0000  0.0000
+XGB                      0.9998  0.9988           0.9703  1.0000        1.0000  1.0000  1.0000  0.9803  0.0064  0.0000  0.0000
+Stacking_XGB             0.9996  0.9982           0.9631  1.0000        1.0000  1.0000  1.0000  0.9847  0.0075  0.0000  0.0000
+XRF                      1.0000  1.0000           0.9993  1.0000        1.0000  1.0000  1.0000  0.8346  0.0009  0.0000  0.0000
+RF                       0.9997  0.9985           0.9669  1.0000        1.0000  1.0000  1.0000  0.9827  0.0069  0.0000  0.0000
+KNN                      0.6916  0.5901           0.2966  0.9803        0.9847  0.8346  0.9827  1.0000  0.2510  0.0000  0.0000
+MLP                      0.0003  0.0002           0.0000  0.0064        0.0075  0.0009  0.0069  0.2510  1.0000  0.2053  0.2456
+Ridge                    0.0000  0.0000           0.0000  0.0000        0.0000  0.0000  0.0000  0.0000  0.2053  1.0000  1.0000
+SVR                      0.0000  0.0000           0.0000  0.0000        0.0000  0.0000  0.0000  0.0000  0.2456  1.0000  1.0000
 </pre></div>
 </div>
-<img alt="_images/df3aea92211b4699406d97fbc5ce6f1a852e815d7ff8c0cc045fa2f30301df73.png" src="_images/df3aea92211b4699406d97fbc5ce6f1a852e815d7ff8c0cc045fa2f30301df73.png" />
+<img alt="_images/2d10782e61e29ecbf643fb73823a41a604eadc85ddb4469f64c1895cfc04333d.png" src="_images/2d10782e61e29ecbf643fb73823a41a604eadc85ddb4469f64c1895cfc04333d.png" />
 <div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>  Guardado -&gt; fig05_nemenyi_heatmap.png
   Guardado -&gt; 05_nemenyi_pvalores.csv
 
@@ -1374,19 +1373,19 @@ RESUMEN — PRUEBAS ESTADISTICAS
   2. TEST DE DIEBOLD-MARIANO
      Pares evaluados    : 6
      Pares significativos (p&lt;0.05): 3
-     ✗ Stacking_Ridge       vs XGB                  p=0.1188
-     ✓ Stacking_Ridge       vs LGBM                 p=0.0067
+     ✓ Stacking_Ridge       vs XGB                  p=0.0013
+     ✗ Stacking_Ridge       vs LGBM                 p=0.2141
      ✗ Stacking_Ridge       vs Promedio_Simple      p=0.1396
      ✓ Stacking_Ridge       vs Stacking_XGB         p=0.0058
-     ✗ XGB                  vs LGBM                 p=0.2041
-     ✓ XGB                  vs RF                   p=0.0118
+     ✗ XGB                  vs LGBM                 p=0.3349
+     ✓ XGB                  vs RF                   p=0.0405
 
   3. TEST DE WILCOXON
      Pares evaluados    : 6
      Pares significativos (p&lt;0.05): 1
 
   4. TEST DE FRIEDMAN
-     χ² = 157.6970  |  p = 9.6785e-29
+     χ² = 166.3660  |  p = 1.5673e-30
      H0 RECHAZADA (α = 0.05)
      → Existen diferencias significativas entre los modelos
      → Post-hoc Nemenyi aplicado (ver fig05_nemenyi_heatmap.png)

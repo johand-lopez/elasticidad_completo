@@ -372,7 +372,10 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-meta-modelo-1-promedio-simple-baseline">Sección 5 — Meta-modelo 1: Promedio Simple (Baseline)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-meta-modelo-2-stacking-con-ridge">Sección 6 — Meta-modelo 2: Stacking con Ridge</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-meta-modelo-3-stacking-con-xgboost">Sección 7 — Meta-modelo 3: Stacking con XGBoost</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-seleccion-del-mejor-meta-modelo">Sección 9 — Selección del mejor meta-modelo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-tabla-consolidada-de-todos-los-modelos-del-proyecto">Sección 10 — Tabla consolidada de todos los modelos del proyecto</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-reporte-final">Sección 11 — Reporte final</a></li>
@@ -1242,6 +1245,29 @@ Promedio_Simple 0.021687     RECHAZADA
 </div>
 </div>
 </div>
+<section id="interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">
+<h3>Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge<a class="headerlink" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge" title="Permalink to this heading">#</a></h3>
+<p>Los meta-modelos Promedio Simple y Stacking Ridge presentan un Gap R² negativo
+(R²_test &gt; R²_train), lo cual puede parecer contraintuitivo a primera vista.
+Sin embargo, este fenómeno es una consecuencia directa y esperada del protocolo
+Out-Of-Fold (OOF) utilizado para construir las meta-features, no un indicador
+de que el modelo generaliza mejor de lo que aprende.</p>
+<p><strong>Explicación técnica:</strong></p>
+<ul class="simple">
+<li><p>Las meta-features de <strong>entrenamiento</strong> (<code class="docutils literal notranslate"><span class="pre">oof_train</span></code>) fueron generadas por
+modelos entrenados sobre K-1 folds, es decir, cada predicción OOF proviene
+de un modelo que nunca vio ese registro. Esto produce predicciones
+deliberadamente conservadoras, con mayor error que si el modelo hubiera
+visto todos los datos.</p></li>
+<li><p>Las meta-features de <strong>prueba</strong> (<code class="docutils literal notranslate"><span class="pre">oof_test</span></code>) se generan promediando las
+predicciones de los 5 modelos entrenados en cada fold sobre X_test, que
+corresponde a los pipelines completos entrenados sobre X_train íntegro.
+Estos modelos tienen acceso a más datos de entrenamiento, por lo que sus
+predicciones son más precisas.</p></li>
+<li><p>En consecuencia, R²_OOF (calculado sobre oof_train) es más conservador que
+R²_test (calculado sobre oof_test), generando el gap negativo observado.</p></li>
+</ul>
+</section>
 </section>
 <section id="seccion-9-seleccion-del-mejor-meta-modelo">
 <h2>Sección 9 — Selección del mejor meta-modelo<a class="headerlink" href="#seccion-9-seleccion-del-mejor-meta-modelo" title="Permalink to this heading">#</a></h2>
@@ -1721,7 +1747,10 @@ Siguiente paso: 06_Comparacion_Final.ipynb
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-meta-modelo-1-promedio-simple-baseline">Sección 5 — Meta-modelo 1: Promedio Simple (Baseline)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-meta-modelo-2-stacking-con-ridge">Sección 6 — Meta-modelo 2: Stacking con Ridge</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-meta-modelo-3-stacking-con-xgboost">Sección 7 — Meta-modelo 3: Stacking con XGBoost</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a></li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a><ul class="nav section-nav flex-column">
+<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge</a></li>
+</ul>
+</li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-seleccion-del-mejor-meta-modelo">Sección 9 — Selección del mejor meta-modelo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-tabla-consolidada-de-todos-los-modelos-del-proyecto">Sección 10 — Tabla consolidada de todos los modelos del proyecto</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-reporte-final">Sección 11 — Reporte final</a></li>
