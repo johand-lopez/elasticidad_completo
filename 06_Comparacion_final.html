@@ -1444,23 +1444,6 @@ sección de conclusiones del paper.</p>
     <span class="n">pos</span> <span class="o">=</span> <span class="n">df_todos</span><span class="p">[</span><span class="n">df_todos</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span> <span class="o">==</span> <span class="n">row</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]]</span><span class="o">.</span><span class="n">index</span><span class="p">[</span><span class="mi">0</span><span class="p">]</span> <span class="o">+</span> <span class="mi">1</span>
     <span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    </span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&lt;22</span><span class="si">}</span><span class="s2">: MAE=</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;MAE&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">&gt;8.2f</span><span class="si">}</span><span class="s2">  &quot;</span>
           <span class="sa">f</span><span class="s2">&quot;R²=</span><span class="si">{</span><span class="n">row</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">  (pos. </span><span class="si">{</span><span class="n">pos</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
-
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;</span><span class="se">\n</span><span class="s2">  CONCLUSIONES CLAVE:&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    1. El mejor modelo es </span><span class="si">{</span><span class="n">mejor</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span><span class="si">}</span><span class="s2"> &quot;</span>
-      <span class="sa">f</span><span class="s2">&quot;(MAE=</span><span class="si">{</span><span class="n">mejor</span><span class="p">[</span><span class="s1">&#39;MAE&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.0f</span><span class="si">}</span><span class="s2"> MPa, R²=</span><span class="si">{</span><span class="n">mejor</span><span class="p">[</span><span class="s1">&#39;R2&#39;</span><span class="p">]</span><span class="si">:</span><span class="s2">.4f</span><span class="si">}</span><span class="s2">)&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    2. Los métodos basados en árboles (LGBM, XGB) dominan el ranking individual&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    3. El ensemble Stacking Ridge supera al mejor modelo base en &quot;</span>
-      <span class="sa">f</span><span class="s2">&quot;MAE (</span><span class="si">{</span><span class="n">ganancia_mae</span><span class="si">:</span><span class="s2">.1f</span><span class="si">}</span><span class="s2">% de mejora)&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    4. La red neuronal (</span><span class="si">{</span><span class="n">ann</span><span class="p">[</span><span class="s1">&#39;Modelo&#39;</span><span class="p">]</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="ow">not</span><span class="w"> </span><span class="n">ann_row</span><span class="o">.</span><span class="n">empty</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="s1">&#39;ANN&#39;</span><span class="si">}</span><span class="s2">) &quot;</span>
-      <span class="sa">f</span><span class="s2">&quot;no supera a los modelos de árboles — patrón esperado con n=538&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    5. El feature engineering (WC_Ratio_Total, Pct_Reciclado, &quot;</span>
-      <span class="sa">f</span><span class="s2">&quot;Fino_Grueso_Ratio) fue validado estadísticamente mediante Spearman&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    6. El protocolo OOF garantiza meta-features sin data leakage &quot;</span>
-      <span class="sa">f</span><span class="s2">&quot;en el ensemble&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;    7. La inclusión de las 21 variables (vs. 15) mejoró el R² del&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;       Stacking Ridge de 0.9139 a 0.9246, con significancia estadística&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="sa">f</span><span class="s2">&quot;       (Diebold-Mariano p = 0.0067 frente a LGBM)&quot;</span><span class="p">)</span>
-<span class="nb">print</span><span class="p">(</span><span class="s2">&quot;=&quot;</span> <span class="o">*</span> <span class="mi">70</span><span class="p">)</span>
 </pre></div>
 </div>
 </div>
@@ -1490,18 +1473,6 @@ RESUMEN EJECUTIVO — RESULTADOS DEL PROYECTO
     Stacking_Ridge        : MAE= 1561.43  R²=0.9246  (pos. 1)
     Promedio_Simple       : MAE= 1678.55  R²=0.9030  (pos. 3)
     Stacking_XGB          : MAE= 1769.15  R²=0.8976  (pos. 5)
-
-  CONCLUSIONES CLAVE:
-    1. El mejor modelo es Stacking_Ridge (MAE=1561 MPa, R²=0.9246)
-    2. Los métodos basados en árboles (LGBM, XGB) dominan el ranking individual
-    3. El ensemble Stacking Ridge supera al mejor modelo base en MAE (4.6% de mejora)
-    4. La red neuronal (MLP) no supera a los modelos de árboles — patrón esperado con n=538
-    5. El feature engineering (WC_Ratio_Total, Pct_Reciclado, Fino_Grueso_Ratio) fue validado estadísticamente mediante Spearman
-    6. El protocolo OOF garantiza meta-features sin data leakage en el ensemble
-    7. La inclusión de las 21 variables (vs. 15) mejoró el R² del
-       Stacking Ridge de 0.9139 a 0.9246, con significancia estadística
-       (Diebold-Mariano p = 0.0067 frente a LGBM)
-======================================================================
 </pre></div>
 </div>
 </div>

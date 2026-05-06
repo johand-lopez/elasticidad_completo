@@ -372,10 +372,7 @@ document.write(`
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-meta-modelo-1-promedio-simple-baseline">Sección 5 — Meta-modelo 1: Promedio Simple (Baseline)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-meta-modelo-2-stacking-con-ridge">Sección 6 — Meta-modelo 2: Stacking con Ridge</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-meta-modelo-3-stacking-con-xgboost">Sección 7 — Meta-modelo 3: Stacking con XGBoost</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-seleccion-del-mejor-meta-modelo">Sección 9 — Selección del mejor meta-modelo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-tabla-consolidada-de-todos-los-modelos-del-proyecto">Sección 10 — Tabla consolidada de todos los modelos del proyecto</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-reporte-final">Sección 11 — Reporte final</a></li>
@@ -1245,29 +1242,23 @@ Promedio_Simple 0.021687     RECHAZADA
 </div>
 </div>
 </div>
-<section id="interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">
-<h3>Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge<a class="headerlink" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge" title="Permalink to this heading">#</a></h3>
-<p>Los meta-modelos Promedio Simple y Stacking Ridge presentan un Gap R² negativo
-(R²_test &gt; R²_train), lo cual puede parecer contraintuitivo a primera vista.
-Sin embargo, este fenómeno es una consecuencia directa y esperada del protocolo
-Out-Of-Fold (OOF) utilizado para construir las meta-features, no un indicador
-de que el modelo generaliza mejor de lo que aprende.</p>
-<p><strong>Explicación técnica:</strong></p>
-<ul class="simple">
-<li><p>Las meta-features de <strong>entrenamiento</strong> (<code class="docutils literal notranslate"><span class="pre">oof_train</span></code>) fueron generadas por
-modelos entrenados sobre K-1 folds, es decir, cada predicción OOF proviene
-de un modelo que nunca vio ese registro. Esto produce predicciones
-deliberadamente conservadoras, con mayor error que si el modelo hubiera
-visto todos los datos.</p></li>
-<li><p>Las meta-features de <strong>prueba</strong> (<code class="docutils literal notranslate"><span class="pre">oof_test</span></code>) se generan promediando las
-predicciones de los 5 modelos entrenados en cada fold sobre X_test, que
-corresponde a los pipelines completos entrenados sobre X_train íntegro.
-Estos modelos tienen acceso a más datos de entrenamiento, por lo que sus
-predicciones son más precisas.</p></li>
-<li><p>En consecuencia, R²_OOF (calculado sobre oof_train) es más conservador que
-R²_test (calculado sobre oof_test), generando el gap negativo observado.</p></li>
-</ul>
-</section>
+<p>Los meta-modelos Promedio Simple y Stacking Ridge presentan un Gap R² negativo (<span class="math notranslate nohighlight">\(R^2_{test} &gt; R^2_{train}\)</span>: <span class="math notranslate nohighlight">\(-0.084\)</span> y <span class="math notranslate nohighlight">\(-0.052\)</span> respectivamente), lo cual puede parecer contraintuitivo a primera vista. Sin embargo, este fenómeno es una consecuencia directa, esperada y bien documentada del protocolo Out-Of-Fold (OOF) (Wolpert, 1992), y <strong>no indica que el modelo generalice mejor de lo que aprende</strong>.</p>
+<p><strong>Origen del artefacto — asimetría en los datos de entrenamiento del meta-modelo:</strong></p>
+<p>Las meta-features de entrenamiento (<code class="docutils literal notranslate"><span class="pre">oof_train</span></code>) se construyen así: en cada fold <span class="math notranslate nohighlight">\(k\)</span> de los <span class="math notranslate nohighlight">\(K=5\)</span> folds, el modelo base se entrena sobre los <span class="math notranslate nohighlight">\(K-1 = 4\)</span> folds restantes (es decir, sobre el <span class="math notranslate nohighlight">\(80\%\)</span> de <span class="math notranslate nohighlight">\(X_{train}\)</span>) y predice únicamente sobre el fold <span class="math notranslate nohighlight">\(k\)</span> que no vio. Formalmente, para la observación <span class="math notranslate nohighlight">\(i\)</span> perteneciente al fold <span class="math notranslate nohighlight">\(k\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\hat{y}^{OOF}_i = f_{-k}(x_i), \quad f_{-k} \text{ entrenado sobre } X_{train} \setminus X_{fold_k}\]</div>
+<p>Esto produce predicciones deliberadamente conservadoras: cada modelo base operó con el <span class="math notranslate nohighlight">\(80\%\)</span> de los datos disponibles, por lo que su capacidad predictiva está sistemáticamente subestimada respecto a un modelo entrenado sobre <span class="math notranslate nohighlight">\(X_{train}\)</span> completo.</p>
+<p>Las meta-features de prueba (<code class="docutils literal notranslate"><span class="pre">oof_test</span></code>) se construyen promediando las predicciones de los 5 modelos entrenados en cada fold sobre <span class="math notranslate nohighlight">\(X_{test}\)</span>:</p>
+<div class="math notranslate nohighlight">
+\[\hat{y}^{test}_j = \frac{1}{K} \sum_{k=1}^{K} f_{-k}(x_j)\]</div>
+<p>Aunque estos modelos también fueron entrenados sobre <span class="math notranslate nohighlight">\(K-1\)</span> folds, sus predicciones sobre <span class="math notranslate nohighlight">\(X_{test}\)</span> se <strong>promedian entre los 5 modelos</strong>, lo que reduce la varianza y produce predicciones más estables que cualquier predicción OOF individual sobre <span class="math notranslate nohighlight">\(X_{train}\)</span>.</p>
+<p><strong>Consecuencia directa:</strong></p>
+<p>El meta-modelo (Ridge o Promedio) se entrena sobre <code class="docutils literal notranslate"><span class="pre">oof_train</span></code> —predicciones de menor calidad— y se evalúa sobre <code class="docutils literal notranslate"><span class="pre">oof_test</span></code> —predicciones de mayor estabilidad por el promediado—. Esto genera sistemáticamente <span class="math notranslate nohighlight">\(R^2_{OOF-train} &lt; R^2_{test}\)</span>, es decir, un gap negativo:</p>
+<div class="math notranslate nohighlight">
+\[\Delta R^2 = R^2_{train} - R^2_{test} &lt; 0\]</div>
+<p>Este comportamiento está reportado en la literatura de stacking (Wolpert, 1992; Breiman, 1996) y es una propiedad conocida del protocolo OOF, no un defecto metodológico.</p>
+<p><strong>Validez de los resultados:</strong></p>
+<p>El gap negativo <strong>no compromete la validez de la evaluación final</strong>. El <span class="math notranslate nohighlight">\(R^2_{test}\)</span> reportado (0.9246 para Stacking Ridge) fue calculado sobre <span class="math notranslate nohighlight">\(X_{test}\)</span>, un conjunto que no participó en ninguna etapa de entrenamiento ni de selección de hiperparámetros. Este valor es el estimador honesto del rendimiento del modelo sobre datos no vistos, y es el que se reporta como resultado final del estudio.</p>
 </section>
 <section id="seccion-9-seleccion-del-mejor-meta-modelo">
 <h2>Sección 9 — Selección del mejor meta-modelo<a class="headerlink" href="#seccion-9-seleccion-del-mejor-meta-modelo" title="Permalink to this heading">#</a></h2>
@@ -1747,10 +1738,7 @@ Siguiente paso: 06_Comparacion_Final.ipynb
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-5-meta-modelo-1-promedio-simple-baseline">Sección 5 — Meta-modelo 1: Promedio Simple (Baseline)</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-6-meta-modelo-2-stacking-con-ridge">Sección 6 — Meta-modelo 2: Stacking con Ridge</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-7-meta-modelo-3-stacking-con-xgboost">Sección 7 — Meta-modelo 3: Stacking con XGBoost</a></li>
-<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a><ul class="nav section-nav flex-column">
-<li class="toc-h3 nav-item toc-entry"><a class="reference internal nav-link" href="#interpretacion-del-gap-r2-negativo-en-promedio-simple-y-stacking-ridge">Interpretación del Gap R² negativo en Promedio Simple y Stacking Ridge</a></li>
-</ul>
-</li>
+<li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-8-comparacion-de-los-tres-meta-modelos">Sección 8 — Comparación de los tres meta-modelos</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-9-seleccion-del-mejor-meta-modelo">Sección 9 — Selección del mejor meta-modelo</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-10-tabla-consolidada-de-todos-los-modelos-del-proyecto">Sección 10 — Tabla consolidada de todos los modelos del proyecto</a></li>
 <li class="toc-h2 nav-item toc-entry"><a class="reference internal nav-link" href="#seccion-11-reporte-final">Sección 11 — Reporte final</a></li>

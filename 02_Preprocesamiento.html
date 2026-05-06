@@ -403,7 +403,7 @@ en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 <li><p><strong>Prevención de Data Leakage:</strong> El escalado y las transformaciones se aprenden exclusivamente del conjunto de entrenamiento.</p></li>
 <li><p><strong>Estabilidad Numérica:</strong> Implementación de un escalado robusto ante valores extremos.</p></li>
 <li><p><strong>Enriquecimiento Técnico:</strong> Creación de variables basadas en la física del concreto (Ingeniería de Características).</p></li>
-<li><p><strong>Conservación de todas las variables:</strong> A pesar de la multicolinealidad detectada en el EDA (VIF = ∞ en cinco predictores, correlaciones &gt; 0.95 en tres pares), se conservan los 18 predictores originales más 3 de ingeniería, totalizando <strong>21 features</strong>. Los modelos basados en árboles —que constituyen el núcleo del estudio— son inherentemente robustos a la multicolinealidad, y la regularización L1/L2 nativa de XGBoost y LightGBM maneja adecuadamente predictores redundantes. El análisis de sensibilidad (15 vs. 21 variables) confirmó que esta decisión produce una mejora estadísticamente significativa en el ensemble final (R² = 0.9246 vs. 0.9139, Diebold-Mariano p = 0.0067).</p></li>
+<li><p><strong>Conservación de todas las variables:</strong> A pesar de la multicolinealidad detectada en el EDA (VIF = ∞ en cinco predictores, correlaciones &gt; 0.95 en tres pares), se conservan los 18 predictores originales más 3 de ingeniería, totalizando <strong>21 features</strong>. Los modelos basados en árboles —que constituyen el núcleo del estudio— son inherentemente robustos a la multicolinealidad, y la regularización L1/L2 nativa de XGBoost y LightGBM maneja adecuadamente predictores redundantes. El análisis de sensibilidad (15 vs. 21 variables) confirmó que esta decisión produce una mejora mensurable en el ensemble final (R² = 0.9246 vs. 0.9139).</p></li>
 </ol>
 <section id="decisiones-tomadas-con-base-en-el-eda">
 <h3>Decisiones tomadas con base en el EDA<a class="headerlink" href="#decisiones-tomadas-con-base-en-el-eda" title="Permalink to this heading">#</a></h3>
@@ -462,7 +462,7 @@ en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 <span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 <span class="n">np</span><span class="o">.</span><span class="n">random</span><span class="o">.</span><span class="n">seed</span><span class="p">(</span><span class="n">RANDOM_STATE</span><span class="p">)</span>
 
-<span class="n">DIR_EDA</span>     <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\01_EDA&quot;</span>
+<span class="n">DIR_EDA</span>     <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\01_EDA&quot;</span>
 <span class="n">DIR_SALIDAS</span> <span class="o">=</span> <span class="sa">r</span><span class="s2">&quot;C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\02_Preprocesamiento&quot;</span>
 <span class="n">os</span><span class="o">.</span><span class="n">makedirs</span><span class="p">(</span><span class="n">DIR_SALIDAS</span><span class="p">,</span> <span class="n">exist_ok</span><span class="o">=</span><span class="kc">True</span><span class="p">)</span>
 
@@ -477,7 +477,7 @@ en conjuntos de entrenamiento y prueba optimizados, garantizando:</p>
 </div>
 </div>
 <div class="cell_output docutils container">
-<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Entrada  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil\outputs\01_EDA\df_limpio.csv
+<div class="output stream highlight-myst-ansi notranslate"><div class="highlight"><pre><span></span>Entrada  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\01_EDA\df_limpio.csv
 Salidas  : C:\Users\johan\OneDrive - Universidad del Norte\Escritorio\proyecto universidad\proyecto ing civil - total var\outputs\02_Preprocesamiento
 RANDOM_STATE    = 42
 TEST_SIZE       = 0.2  (20% prueba / 80% entrenamiento)
@@ -536,7 +536,7 @@ garantizando la integridad del flujo antes de continuar.</p>
 <section id="seccion-3-ingenieria-de-caracteristicas-feature-engineering">
 <h2>Sección 3 — Ingeniería de Características (Feature Engineering)<a class="headerlink" href="#seccion-3-ingenieria-de-caracteristicas-feature-engineering" title="Permalink to this heading">#</a></h2>
 <p>En esta etapa, se hace el análisis de variables crudas para incorporar
-*<em>conocimiento adcionales</em> al modelo. Un algoritmo de
+<strong>conocimiento adicionales</strong> al modelo. Un algoritmo de
 aprendizaje automático no posee nociones de la física de materiales;
 por ello, es fundamental proporcionarle indicadores que gobiernen el comportamiento
 estructural del concreto.</p>
@@ -680,8 +680,8 @@ naturalmente la variable más informativa de cada grupo redundante sin
 penalización. Para los modelos lineales (Ridge, SVR), se aplicará regularización
 fuerte que mitigue la inestabilidad numérica sin necesidad de excluir predictores.
 El análisis comparativo final (15 vs. 21 variables) confirmó que esta decisión
-produce una mejora estadísticamente significativa en el rendimiento del ensemble
-(R² = 0.9246 vs. 0.9139, Diebold-Mariano p = 0.0067).</p>
+produce una mejora mensurable en el rendimiento del ensemble
+(R² = 0.9246 vs. 0.9139).</p>
 <div class="cell docutils container">
 <div class="cell_input docutils container">
 <div class="highlight-ipython3 notranslate"><div class="highlight"><pre><span></span><span class="n">VARS_DERIVADAS</span> <span class="o">=</span> <span class="p">[</span><span class="s1">&#39;RM&#39;</span><span class="p">,</span> <span class="s1">&#39;HM&#39;</span><span class="p">,</span> <span class="s1">&#39;LM&#39;</span><span class="p">,</span> <span class="s1">&#39;SM&#39;</span><span class="p">,</span> <span class="s1">&#39;AM&#39;</span><span class="p">]</span>
